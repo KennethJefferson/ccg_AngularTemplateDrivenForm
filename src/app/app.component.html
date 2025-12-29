@@ -1,0 +1,120 @@
+<!--
+  Angular Template-Driven Form
+
+  This template demonstrates the key concepts of template-driven forms:
+  1. Form element with ngSubmit event binding
+  2. Input elements with ngModel for two-way data binding
+  3. HTML validation attributes (required)
+  4. Labels linked to inputs via 'for' and 'id' attributes
+
+  Template-driven forms are:
+  - Defined directly in the HTML template
+  - Simple and declarative
+  - Well suited for simple forms with basic validation
+  - Good for contact forms, login forms, quick data entry
+-->
+
+<div class="form-container">
+  <h1>Angular Template-Driven Form</h1>
+  <p class="description">
+    A simple template-driven form demonstrating ngModel directive,
+    form submission handling, and HTML attribute validation.
+  </p>
+
+  <!--
+    Form Element with ngSubmit
+    The (ngSubmit) event fires when the form is submitted.
+    This is bound to the submitForm() method in the component.
+  -->
+  <form (ngSubmit)="submitForm()" #userForm="ngForm">
+
+    <!--
+      Name Input Field
+      - 'for' attribute links label to input
+      - ngModel provides two-way data binding to user.name
+      - 'required' is HTML5 validation attribute
+      - 'name' attribute is required when using ngModel in a form
+    -->
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="user.name"
+        required
+        #nameInput="ngModel"
+        placeholder="Enter your name"
+      >
+      <!-- Validation error message -->
+      <div class="error" *ngIf="nameInput.invalid && nameInput.touched">
+        Name is required.
+      </div>
+    </div>
+
+    <!--
+      Email Input Field
+      - type="email" provides built-in email format validation
+      - ngModel binds to user.email
+      - 'required' ensures field is not empty
+    -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="user.email"
+        required
+        #emailInput="ngModel"
+        placeholder="Enter your email"
+      >
+      <!-- Validation error messages -->
+      <div class="error" *ngIf="emailInput.invalid && emailInput.touched">
+        <span *ngIf="emailInput.errors?.['required']">Email is required.</span>
+        <span *ngIf="emailInput.errors?.['email']">Please enter a valid email address.</span>
+      </div>
+    </div>
+
+    <!--
+      Submit Button
+      - type="submit" triggers the form's ngSubmit event
+      - [disabled] binding disables button when form is invalid
+    -->
+    <div class="form-actions">
+      <button type="submit" [disabled]="userForm.invalid">Submit</button>
+      <button type="button" (click)="resetForm()" class="reset-btn">Reset</button>
+    </div>
+
+  </form>
+
+  <!--
+    Success Message
+    Displayed after successful form submission
+  -->
+  <div class="success-message" *ngIf="submitted && submittedData">
+    <h3>Form Submitted Successfully!</h3>
+    <p><strong>Name:</strong> {{ submittedData.name }}</p>
+    <p><strong>Email:</strong> {{ submittedData.email }}</p>
+  </div>
+
+  <!--
+    Real-time Data Preview
+    Shows how ngModel provides two-way data binding
+  -->
+  <div class="data-preview">
+    <h3>Live Data Preview (Two-Way Binding)</h3>
+    <p><strong>Name:</strong> {{ user.name || '(empty)' }}</p>
+    <p><strong>Email:</strong> {{ user.email || '(empty)' }}</p>
+  </div>
+
+  <!--
+    Form Status Information
+    Educational display showing form state
+  -->
+  <div class="form-info">
+    <h3>Form Status</h3>
+    <p><strong>Form Valid:</strong> {{ userForm.valid }}</p>
+    <p><strong>Form Submitted:</strong> {{ submitted }}</p>
+  </div>
+</div>

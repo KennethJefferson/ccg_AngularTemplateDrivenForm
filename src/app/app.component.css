@@ -1,0 +1,210 @@
+/**
+ * App Component Styles
+ *
+ * Styles for the Angular Template-Driven Form demonstration.
+ * Clean, modern design with good accessibility.
+ */
+
+/* Form Container */
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h1 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+/* Description Text */
+.description {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+/* Form Group - contains label and input */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Input Fields */
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
+}
+
+/* Invalid input styling (when touched and invalid) */
+input.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+}
+
+/* Valid input styling */
+input.ng-valid.ng-touched {
+  border-color: #27ae60;
+}
+
+/* Placeholder text */
+input::placeholder {
+  color: #aaa;
+}
+
+/* Error Messages */
+.error {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Form Actions Container */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* Submit Button */
+button[type="submit"] {
+  flex: 1;
+  padding: 12px 20px;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: #357abd;
+}
+
+button[type="submit"]:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Reset Button */
+.reset-btn {
+  padding: 12px 20px;
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: #e8e8e8;
+}
+
+/* Success Message */
+.success-message {
+  margin-top: 25px;
+  padding: 20px;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+}
+
+.success-message h3 {
+  color: #155724;
+  margin: 0 0 10px 0;
+  font-size: 16px;
+}
+
+.success-message p {
+  color: #155724;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* Data Preview Section */
+.data-preview {
+  margin-top: 25px;
+  padding: 15px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+}
+
+.data-preview h3 {
+  color: #495057;
+  margin: 0 0 10px 0;
+  font-size: 14px;
+}
+
+.data-preview p {
+  color: #666;
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+/* Form Info Section */
+.form-info {
+  margin-top: 20px;
+  padding: 15px;
+  background: #e7f3ff;
+  border: 1px solid #b8daff;
+  border-radius: 4px;
+}
+
+.form-info h3 {
+  color: #004085;
+  margin: 0 0 10px 0;
+  font-size: 14px;
+}
+
+.form-info p {
+  color: #004085;
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .form-container {
+    margin: 10px;
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  button[type="submit"],
+  .reset-btn {
+    width: 100%;
+  }
+}
